@@ -48,6 +48,16 @@ const upload = multer({
   },
 });
 
+async function cleanupUploadedFile(filePath) {
+  try {
+    await fs.promises.unlink(filePath);
+  } catch (error) {
+    if (error.code !== "ENOENT") {
+      console.error("Failed to remove uploaded image:", error);
+    }
+  }
+}
+
 // Run Python retinal image inference
 async function runPythonInference(imagePath) {
   const pythonExecutable =
@@ -81,6 +91,7 @@ async function runPythonInference(imagePath) {
 // POST: Upload a retinal image and run AI screening
 router.post("/upload", upload.single("retinaImage"), async (req, res) => {
   let screening;
+  let initialRecordSaved = false;
 
   try {
     if (!req.file) {
@@ -93,7 +104,7 @@ router.post("/upload", upload.single("retinaImage"), async (req, res) => {
     const { patientId } = req.body;
 
     if (!patientId || !patientId.trim()) {
-      fs.unlinkSync(req.file.path);
+      await cleanupUploadedFile(req.file.path);
 
       return res.status(400).json({
         success: false,
@@ -109,6 +120,7 @@ router.post("/upload", upload.single("retinaImage"), async (req, res) => {
     });
 
     await screening.save();
+    initialRecordSaved = true;
 
     try {
       const result = await runPythonInference(req.file.path);
@@ -150,8 +162,8 @@ router.post("/upload", upload.single("retinaImage"), async (req, res) => {
       });
     }
   } catch (error) {
-    if (!screening && req.file && fs.existsSync(req.file.path)) {
-      fs.unlinkSync(req.file.path);
+    if (!initialRecordSaved && req.file) {
+      await cleanupUploadedFile(req.file.path);
     }
 
     return res.status(500).json({
