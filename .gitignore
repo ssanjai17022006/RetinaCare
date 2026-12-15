@@ -1,0 +1,59 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded retinal images and test data
+backend/uploads/
+backend/retina_test.jpg
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Temporary MATLAB and Python debugging files
+*.mat
+*.npy
+debug_outputs/
+difference_maps/
+validation_outputs/
+
+# Generated build files
+dist/
+dist-ssr/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local editor settings
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary Python test image
+python_inference/preprocessed_test.png
+
+# Experimental and debugging scripts
+python_inference/debug_*.py
+python_inference/compare_*.py
+python_inference/clahe_parameter_test.py
+python_inference/check_preprocessing.py
+
+# Old preprocessing backup
+python_inference/preprocessing_backup_before_clahe.py
+
+# Local tests requiring private dataset or MATLAB reference files
+python_inference/test_preprocessing.py
+python_inference/test_features.py
+python_inference/test_clahe_reference.py

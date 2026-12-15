@@ -1,0 +1,27 @@
+### Create a screening record
+POST http://localhost:5000/api/screenings
+Content-Type: application/json
+
+{
+  "patientId": "PAT001",
+  "imageName": "retina_test.jpg",
+  "imagePath": "uploads/retina_test.jpg"
+}
+### Get all screening records
+GET http://localhost:5000/api/screenings
+
+
+### Upload retinal image
+POST http://localhost:5000/api/screenings/upload
+Content-Type: multipart/form-data; boundary=RetinaBoundary
+
+--RetinaBoundary
+Content-Disposition: form-data; name="patientId"
+
+PAT002
+--RetinaBoundary
+Content-Disposition: form-data; name="retinaImage"; filename="retina_test.jpg"
+Content-Type: image/jpeg
+
+< ./retina_test.jpg
+--RetinaBoundary--
