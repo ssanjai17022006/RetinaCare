@@ -242,6 +242,40 @@ All implemented functionality was independently tested and verified through appl
 
 Document actual Code0-assisted development activities and the corresponding independent verification results here before submission.
 
+## AI-Assisted Development and Code Review
+
+CodeZero was used as an AI-assisted development tool to review the RetinaCare codebase, identify potential issues, and support targeted improvements.
+
+### Activities Performed
+
+**1. Backend Security Review**
+- Reviewed backend routes and server configuration.
+- Identified security and reliability concerns, including unrestricted CORS, missing authentication, file-upload validation, and error handling.
+- Used the review findings to identify areas for improvement.
+
+**2. CORS Configuration Improvement**
+- Replaced unrestricted CORS configuration with an explicit frontend origin (`http://localhost:5173`).
+- Restricted allowed HTTP methods to GET and POST.
+- Verified backend startup and successful frontend-to-backend screening requests.
+
+**3. Uploaded Image Cleanup Improvement**
+- Implemented an asynchronous uploaded-file cleanup helper using `fs.promises.unlink()`.
+- Added tracking of whether the initial MongoDB screening record was successfully saved.
+- Improved cleanup handling when patient ID validation or the initial database save fails.
+- Preserved uploaded images after the screening record has been saved, including when inference or later status updates fail.
+
+### Verification
+
+- Verified JavaScript syntax using `node --check`.
+- Successfully uploaded and analyzed a retinal image using test patient ID `TEST006`.
+- Confirmed the screening status was `Completed`.
+- Verified that the screening record appeared in Screening History.
+- Committed and pushed the changes to the public GitHub repository.
+
+### Development Note
+
+AI-assisted suggestions were reviewed before implementation. Changes were tested locally before being committed. RetinaCare remains a prototype for automated screening support and is not intended to replace clinical diagnosis.
+
 ## Disclaimer
 
 RetinaCare is an educational and research prototype for automated diabetic retinopathy screening. It is not a medical diagnostic system and must not be used as a substitute for evaluation by a qualified healthcare professional.
