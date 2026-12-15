@@ -234,14 +234,6 @@ These results reflect the evaluated dataset and should not be interpreted as cli
 - Evaluate performance on independent datasets.
 - Improve deployment and security.
 
-## AI-Assisted Development
-
-AI tools were used as development assistants for planning, code review, debugging, and implementation guidance.
-
-All implemented functionality was independently tested and verified through application execution, API testing, Python inference checks, and database validation.
-
-Document actual Code0-assisted development activities and the corresponding independent verification results here before submission.
-
 ## AI-Assisted Development and Code Review
 
 CodeZero was used as an AI-assisted development tool to review the RetinaCare codebase, identify potential issues, and support targeted improvements.
