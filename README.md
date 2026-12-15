@@ -121,7 +121,7 @@ Retinacare/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ssanjai17022006/RetinaCare.git
 cd Retinacare
 ```
 
